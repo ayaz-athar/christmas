@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#050d20" />
+    <meta
+      name="description"
+      content="A Magical Christmas Wonderland — An interactive HTML5, CSS3, and Vanilla JS winter night scene featuring a glowing Christmas tree, winter girl, snowman, falling snow, and holiday music."
+    />
+    <title>A Magical Christmas Wonderland</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071229'/%3E%3Cpath d='M32 10l4.8 12.6L50 24.4l-9.6 8.8 2.6 13.2L32 39.8 21 46.4l2.6-13.2L14 24.4l13.2-1.8z' fill='%23ffd166'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/characters.css" />
+    <link rel="stylesheet" href="styles/ui.css" />
+  </head>
+  <body>
+    <main class="wonderland-scene" id="wonderlandScene" aria-label="Interactive Christmas Wonderland">
+      <!-- 1. Winter Night Sky, Aurora, Stars & Moon -->
+      <div class="sky-layer" aria-hidden="true">
+        <div class="aurora aurora--one"></div>
+        <div class="aurora aurora--two"></div>
+        <div class="stars-layer" id="starsLayer"></div>
+
+        <div class="moon-wrap">
+          <div class="moon-halo-outer"></div>
+          <div class="moon-halo-inner"></div>
+          <div class="moon-disc"></div>
+        </div>
+      </div>
+
+      <!-- 2. Distant Mountains, Forest Silhouettes, Cottage & Lanterns -->
+      <div class="backdrop-layer" aria-hidden="true">
+        <div class="distant-hill distant-hill--far"></div>
+        <div class="distant-hill distant-hill--mid"></div>
+
+        <!-- Distant Pine Forest -->
+        <div class="bg-pines" id="bgPines"></div>
+
+        <!-- Cozy Snow-Roofed Cottage -->
+        <div class="cottage">
+          <div class="cottage-chimney">
+            <span class="smoke-puff smoke-puff--1"></span>
+            <span class="smoke-puff smoke-puff--2"></span>
+            <span class="smoke-puff smoke-puff--3"></span>
+          </div>
+          <div class="cottage-roof"></div>
+          <div class="cottage-body">
+            <div class="cottage-window cottage-window--left"></div>
+            <div class="cottage-door"></div>
+            <div class="cottage-window cottage-window--right"></div>
+          </div>
+          <div class="cottage-snow-glow"></div>
+        </div>
+
+        <!-- Vintage Glowing Winter Lantern Posts -->
+        <div class="lantern-post lantern-post--left">
+          <div class="lantern-cap"></div>
+          <div class="lantern-glass"></div>
+          <div class="lantern-pole"></div>
+          <div class="lantern-base"></div>
+        </div>
+        <div class="lantern-post lantern-post--right">
+          <div class="lantern-cap"></div>
+          <div class="lantern-glass"></div>
+          <div class="lantern-pole"></div>
+          <div class="lantern-base"></div>
+        </div>
+      </div>
+
+      <!-- 3. Snow-Covered Ground Hills -->
+      <div class="ground-layer" aria-hidden="true">
+        <div class="snow-hill snow-hill--left"></div>
+        <div class="snow-hill snow-hill--right"></div>
+        <div class="snow-hill snow-hill--front"></div>
+        <div class="snow-stage-glow" id="snowStageGlow"></div>
+      </div>
+
+      <!-- 4. Centerpiece Trio: Winter Girl, Christmas Tree, Snowman -->
+      <section class="scene-trio" aria-label="Christmas Scene Characters">
+        <!-- Cute Winter Girl -->
+        <div
+          class="winter-girl interactive-target"
+          id="winterGirl"
+          role="button"
+          tabindex="0"
+          aria-label="Wave to the winter girl"
+          title="Click to say Merry Christmas to the girl!"
+        >
+          <div class="character-shadow girl-shadow"></div>
+
+          <div class="girl-figure">
+            <!-- Back Hair -->
+            <div class="girl-hair-back">
+              <span class="hair-curl hair-curl--left"></span>
+              <span class="hair-curl hair-curl--right"></span>
+            </div>
+
+            <!-- Legs & Winter Boots -->
+            <div class="girl-legs">
+              <div class="girl-leg girl-leg--left">
+                <div class="girl-boot">
+                  <span class="boot-fur"></span>
+                  <span class="boot-sole"></span>
+                </div>
+              </div>
+              <div class="girl-leg girl-leg--right">
+                <div class="girl-boot">
+                  <span class="boot-fur"></span>
+                  <span class="boot-sole"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Upper Body (Breathing Group) -->
+            <div class="girl-body-breathe">
+              <!-- Left Arm + Warm Glowing Lantern -->
+              <div class="girl-arm girl-arm--left">
+                <div class="arm-sleeve"></div>
+                <div class="arm-fur-cuff"></div>
+                <div class="girl-mitten"></div>
+                <div class="mini-lantern">
+                  <span class="mini-lantern-handle"></span>
+                  <span class="mini-lantern-core"></span>
+                </div>
+              </div>
+
+              <!-- Right Arm (Waving Arm) -->
+              <div class="girl-arm girl-arm--right">
+                <div class="arm-sleeve"></div>
+                <div class="arm-fur-cuff"></div>
+                <div class="girl-mitten girl-mitten--thumb"></div>
+              </div>
+
+              <!-- Skirt & Cozy Fur-Trimmed Winter Coat -->
+              <div class="girl-skirt-peek"></div>
+              <div class="girl-coat">
+                <span class="coat-button coat-button--1"></span>
+                <span class="coat-button coat-button--2"></span>
+                <span class="coat-button coat-button--3"></span>
+                <span class="coat-fur-hem"></span>
+                <span class="coat-fur-collar"></span>
+              </div>
+
+              <!-- Knitted Scarf -->
+              <div class="girl-scarf">
+                <div class="scarf-tail scarf-tail--back"></div>
+                <div class="scarf-tail scarf-tail--front"></div>
+                <div class="scarf-neck"></div>
+              </div>
+
+              <!-- Head, Expressive Face, Hair & Cozy Knit Beret -->
+              <div class="girl-head-group">
+                <div class="girl-ear girl-ear--left"></div>
+                <div class="girl-ear girl-ear--right"></div>
+                <div class="girl-face">
+                  <div class="girl-eyebrow girl-eyebrow--left"></div>
+                  <div class="girl-eyebrow girl-eyebrow--right"></div>
+                  <div class="girl-eye girl-eye--left">
+                    <span class="eye-iris"></span>
+                    <span class="eye-lash"></span>
+                    <span class="eye-lid"></span>
+                  </div>
+                  <div class="girl-eye girl-eye--right">
+                    <span class="eye-iris"></span>
+                    <span class="eye-lash"></span>
+                    <span class="eye-lid"></span>
+                  </div>
+                  <div class="girl-cheek girl-cheek--left"></div>
+                  <div class="girl-cheek girl-cheek--right"></div>
+                  <div class="girl-nose"></div>
+                  <div class="girl-smile"></div>
+                </div>
+                <div class="girl-bangs">
+                  <span class="bang-swoop bang-swoop--left"></span>
+                  <span class="bang-swoop bang-swoop--right"></span>
+                </div>
+                <div class="girl-beret">
+                  <span class="beret-pom"></span>
+                  <span class="beret-band"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Layered Christmas Tree -->
+        <div
+          class="christmas-tree interactive-target"
+          id="christmasTree"
+          role="button"
+          tabindex="0"
+          aria-label="Interactive decorated Christmas tree — click for magical sparkles"
+          title="Click the tree for magical sparkles, or click any ornament to make it glow!"
+        >
+          <div class="character-shadow tree-shadow"></div>
+          <div class="tree-aura" id="treeAura"></div>
+
+          <!-- Golden Glowing Star Topper -->
+          <div class="tree-star-wrap" id="treeStar">
+            <div class="star-rays"></div>
+            <div class="star-halo"></div>
+            <div class="star-shape"></div>
+            <div class="star-core"></div>
+          </div>
+
+          <!-- Evergreen Tiers (Top to Bottom, overlapping Z-index) -->
+          <div class="tree-canopy">
+            <div class="tree-tier tree-tier--1">
+              <div class="tier-foliage"></div>
+              <div class="tier-snow"></div>
+            </div>
+            <div class="tree-tier tree-tier--2">
+              <div class="tier-foliage"></div>
+              <div class="tier-snow"></div>
+              <div class="tree-garland tree-garland--1"></div>
+            </div>
+            <div class="tree-tier tree-tier--3">
+              <div class="tier-foliage"></div>
+              <div class="tier-snow"></div>
+              <div class="tree-garland tree-garland--2"></div>
+            </div>
+            <div class="tree-tier tree-tier--4">
+              <div class="tier-foliage"></div>
+              <div class="tier-snow"></div>
+              <div class="tree-garland tree-garland--3"></div>
+            </div>
+            <div class="tree-tier tree-tier--5">
+              <div class="tier-foliage"></div>
+              <div class="tier-snow"></div>
+              <div class="tree-garland tree-garland--4"></div>
+            </div>
+            <div class="tree-tier tree-tier--6">
+              <div class="tier-foliage"></div>
+              <div class="tier-snow"></div>
+            </div>
+
+            <!-- Interactive Ornaments & Twinkling Fairy Lights populated cleanly by JS/HTML -->
+            <div class="tree-lights-layer" id="treeLightsLayer"></div>
+            <div class="tree-ornaments-layer" id="treeOrnamentsLayer"></div>
+          </div>
+
+          <!-- Tree Base, Skirt & Wrapped Gifts -->
+          <div class="tree-base">
+            <div class="tree-trunk"></div>
+            <div class="tree-skirt"></div>
+            <div class="gift gift--red">
+              <span class="gift-ribbon-v"></span>
+              <span class="gift-ribbon-h"></span>
+              <span class="gift-bow"></span>
+            </div>
+            <div class="gift gift--green">
+              <span class="gift-ribbon-v"></span>
+              <span class="gift-ribbon-h"></span>
+              <span class="gift-bow"></span>
+            </div>
+            <div class="gift gift--gold">
+              <span class="gift-ribbon-v"></span>
+              <span class="gift-ribbon-h"></span>
+              <span class="gift-bow"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Adorable Animated Snowman -->
+        <div
+          class="snowman interactive-target"
+          id="snowmanCharacter"
+          role="button"
+          tabindex="0"
+          aria-label="Interact with the snowman"
+          title="Click the snowman to make him wave and tip his hat!"
+        >
+          <div class="character-shadow snowman-shadow"></div>
+
+          <div class="snowman-body-wrap">
+            <!-- Branched Stick Arms -->
+            <div class="snowman-arm snowman-arm--left">
+              <span class="twig-branch"></span>
+              <span class="twig-finger twig-finger--1"></span>
+              <span class="twig-finger twig-finger--2"></span>
+              <span class="snowman-mitten"></span>
+            </div>
+            <div class="snowman-arm snowman-arm--right">
+              <span class="twig-branch"></span>
+              <span class="twig-finger twig-finger--1"></span>
+              <span class="twig-finger twig-finger--2"></span>
+              <span class="snowman-mitten"></span>
+            </div>
+
+            <!-- Three Snowball Sections -->
+            <div class="snowball snow-bottom"></div>
+            <div class="snowball snow-middle">
+              <span class="coal-button coal-button--1"></span>
+              <span class="coal-button coal-button--2"></span>
+              <span class="coal-button coal-button--3"></span>
+            </div>
+
+            <!-- Red Knitted Scarf -->
+            <div class="snowman-scarf">
+              <div class="s-scarf-tail s-scarf-tail--1"></div>
+              <div class="s-scarf-tail s-scarf-tail--2"></div>
+              <div class="s-scarf-wrap"></div>
+            </div>
+
+            <!-- Head, Carrot Nose, Coal Eyes & Smile -->
+            <div class="snowball snow-head">
+              <span class="s-eye s-eye--left"></span>
+              <span class="s-eye s-eye--right"></span>
+              <span class="s-cheek s-cheek--left"></span>
+              <span class="s-cheek s-cheek--right"></span>
+              <span class="s-carrot-nose"></span>
+              <div class="s-smile">
+                <span class="s-coal s-coal--1"></span>
+                <span class="s-coal s-coal--2"></span>
+                <span class="s-coal s-coal--3"></span>
+                <span class="s-coal s-coal--4"></span>
+                <span class="s-coal s-coal--5"></span>
+              </div>
+
+              <!-- Black Top Hat with Holly & Berries -->
+              <div class="snowman-hat">
+                <div class="hat-crown"></div>
+                <div class="hat-band"></div>
+                <div class="hat-brim"></div>
+                <div class="hat-holly">
+                  <span class="holly-leaf holly-leaf--1"></span>
+                  <span class="holly-leaf holly-leaf--2"></span>
+                  <span class="holly-berry holly-berry--1"></span>
+                  <span class="holly-berry holly-berry--2"></span>
+                  <span class="holly-berry holly-berry--3"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Continuous Depth-Layered Snowfall & Sparkle Particles Canvas -->
+      <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+
+      <!-- Soft Cinematic Vignette -->
+      <div class="cinematic-vignette" aria-hidden="true"></div>
+
+      <!-- 6. Christmas Greeting Banner -->
+      <header class="greeting-banner" id="greetingBanner">
+        <div class="greeting-card">
+          <p class="greeting-script">Warmest Holiday Wishes</p>
+          <h1 class="greeting-title">Merry Christmas!</h1>
+          <p class="greeting-message">
+            May your days be filled with warmth, happiness, love, and a little Christmas magic.
+          </p>
+        </div>
+      </header>
+
+      <!-- Interactive Reaction Toast / Guidance Pill -->
+      <div class="reaction-toast glass-pill" id="reactionToast" role="status" aria-live="polite">
+        Tap the tree, ornaments, girl, or snowman for Christmas magic
+      </div>
+
+      <!-- 7. Floating Glassmorphic Music Player & Interactive Controls -->
+      <footer class="control-dock-wrap" aria-label="Music and Scene Controls">
+        <div class="control-dock glass-pill">
+          <!-- Music Player Section -->
+          <div class="dock-section music-section">
+            <div class="music-crest" id="musicCrest" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+            </div>
+
+            <button
+              type="button"
+              class="icon-btn icon-btn--play"
+              id="musicToggleBtn"
+              aria-label="Play or pause background music"
+              aria-pressed="false"
+            >
+              <span class="play-icon" id="playIcon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+              </span>
+              <span class="pause-icon hidden" id="pauseIcon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                  <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                </svg>
+              </span>
+            </button>
+
+            <div class="music-info">
+              <div class="music-track">Snowman — Sia</div>
+              <div class="music-status" id="musicStatus">Music Box Preview</div>
+            </div>
+
+            <div class="visualizer-bars" id="visualizerBars" aria-hidden="true">
+              <span class="vis-bar"></span>
+              <span class="vis-bar"></span>
+              <span class="vis-bar"></span>
+              <span class="vis-bar"></span>
+              <span class="vis-bar"></span>
+              <span class="vis-bar"></span>
+              <span class="vis-bar"></span>
+            </div>
+
+            <div class="volume-control">
+              <button
+                type="button"
+                class="icon-btn icon-btn--mini"
+                id="muteBtn"
+                aria-label="Mute or unmute volume"
+                title="Mute / Unmute"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="volHighIcon">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="volMuteIcon" class="hidden">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <line x1="23" y1="9" x2="17" y2="15"></line>
+                  <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+              </button>
+              <input
+                type="range"
+                class="volume-slider"
+                id="volumeSlider"
+                min="0"
+                max="100"
+                value="65"
+                aria-label="Music volume"
+              />
+            </div>
+
+            <button
+              type="button"
+              class="icon-btn icon-btn--subtle"
+              id="audioSourceBtn"
+              title="Add licensed Snowman by Sia audio file"
+              aria-label="Audio file setup"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span class="btn-label">Audio</span>
+            </button>
+          </div>
+
+          <div class="dock-divider" aria-hidden="true"></div>
+
+          <!-- Environment & Tree Controls -->
+          <div class="dock-section scene-controls">
+            <button
+              type="button"
+              class="icon-btn is-active-gold"
+              id="treeLightsBtn"
+              aria-pressed="true"
+              title="Switch tree lights on or off"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18h6"></path>
+                <path d="M10 22h4"></path>
+                <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+              </svg>
+              <span class="btn-label">Lights</span>
+            </button>
+
+            <button
+              type="button"
+              class="icon-btn is-active-blue"
+              id="snowToggleBtn"
+              aria-pressed="true"
+              title="Enable or disable falling snow"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <line x1="12" y1="2" x2="12" y2="22"></line>
+                <path d="m20 16-4-4 4-4"></path>
+                <path d="m4 8 4 4-4 4"></path>
+                <path d="m16 4-4 4-4-4"></path>
+                <path d="m8 20 4-4 4 4"></path>
+              </svg>
+              <span class="btn-label">Snow</span>
+            </button>
+
+            <div class="intensity-group" role="group" aria-label="Snowfall intensity">
+              <button type="button" class="intensity-chip" data-intensity="gentle">Gentle</button>
+              <button type="button" class="intensity-chip is-selected" data-intensity="magical">Magical</button>
+              <button type="button" class="intensity-chip" data-intensity="blizzard">Flurry</button>
+            </div>
+
+            <button
+              type="button"
+              class="icon-btn icon-btn--gold-ring"
+              id="sparkleTriggerBtn"
+              title="Trigger Christmas tree sparkle magic"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+              </svg>
+              <span class="btn-label">Sparkle</span>
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      <!-- 8. Entrance Curtain -->
+      <div class="intro-curtain" id="introCurtain" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+        <div class="intro-card glass-card">
+          <div class="intro-badge">Interactive Winter Greeting</div>
+          <p class="intro-script">Season's Greetings</p>
+          <h2 class="intro-heading" id="introTitle">A Magical Christmas Wonderland</h2>
+          <p class="intro-copy">
+            Step into a snowy moonlit clearing illuminated by warm Christmas lights, gentle snowfall,
+            and the festive melody of <strong>“Snowman” by Sia</strong>.
+          </p>
+          <button type="button" class="cta-enter-btn" id="enterWonderlandBtn">
+            <span>Enter Christmas Wonderland</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+            </svg>
+          </button>
+          <p class="intro-note">Clicking enters the scene and begins the music experience</p>
+        </div>
+      </div>
+
+      <!-- 9. Licensed Audio Setup Modal -->
+      <div class="audio-modal hidden" id="audioModal" role="dialog" aria-modal="true" aria-labelledby="audioModalTitle">
+        <div class="audio-modal-card glass-card">
+          <div class="audio-modal-header">
+            <h3 class="audio-modal-title" id="audioModalTitle">Background Music — “Snowman” by Sia</h3>
+            <button type="button" class="icon-btn icon-btn--mini" id="closeAudioModalBtn" aria-label="Close modal">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+          <p class="audio-modal-body">
+            To respect music licensing and browser autoplay policies, this site does not bundle unauthorized audio downloads.
+            You can load your own legally obtained copy of <strong>Snowman by Sia</strong> (<code>.mp3</code>, <code>.m4a</code>, <code>.ogg</code>, or <code>.wav</code>) right now, or place it in the project audio folder:
+          </p>
+          <code class="audio-modal-code">audio/snowman-sia.mp3  (then set hasLicensedFile: true in audio/audio-manifest.js)</code>
+          <p class="audio-modal-body">
+            Until a licensed file is selected, the player performs an original Web Audio Winter Music Box score with live music visualization.
+          </p>
+          <div class="audio-modal-actions">
+            <label class="cta-enter-btn cta-enter-btn--compact" for="localAudioFileInput">
+              Select Licensed Audio File
+            </label>
+            <input type="file" id="localAudioFileInput" accept="audio/*" class="sr-only" />
+            <button type="button" class="icon-btn" id="useFallbackAudioBtn">Use Winter Music Box</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script defer src="audio/audio-manifest.js"></script>
+    <script defer src="js/snow-and-sparkles.js"></script>
+    <script defer src="js/audio-engine.js"></script>
+    <script defer src="js/wonderland.js"></script>
+  </body>
+</html>

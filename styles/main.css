@@ -1,0 +1,668 @@
+:root {
+  --navy-abyss: #030816;
+  --navy-deep: #07132c;
+  --navy-mid: #10254f;
+  --navy-horizon: #1d3c73;
+  --snow-pure: #f8fbff;
+  --snow-mid: #dce9fa;
+  --snow-shadow: #9bb7df;
+  --forest-dark: #072619;
+  --forest-mid: #0f442c;
+  --forest-bright: #1b6543;
+  --warm-gold: #ffd166;
+  --warm-amber: #ffaa44;
+  --christmas-red: #cf233a;
+  --christmas-crimson: #9b1427;
+  --glass-bg: rgba(8, 18, 41, 0.64);
+  --glass-border: rgba(255, 222, 148, 0.25);
+  --text-primary: #f7f9ff;
+  --text-secondary: rgba(226, 236, 255, 0.82);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Smooth parallax offsets updated by vanilla JS */
+  --px: 0px;
+  --py: 0px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overflow-x: hidden;
+  background-color: var(--navy-abyss);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Main Full-Screen Scene Container */
+.wonderland-scene {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    var(--navy-abyss) 0%,
+    var(--navy-deep) 28%,
+    var(--navy-mid) 62%,
+    var(--navy-horizon) 100%
+  );
+  opacity: 0;
+  animation: sceneFadeIn 1.2s ease-out forwards;
+}
+
+@keyframes sceneFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   1. WINTER NIGHT SKY, AURORA, STARS & MOON
+   ============================================================ */
+.sky-layer {
+  position: absolute;
+  inset: -4%;
+  pointer-events: none;
+  z-index: 1;
+  transform: translate3d(calc(var(--px) * 0.25), calc(var(--py) * 0.25), 0);
+  transition: transform 0.22s ease-out;
+}
+
+.aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(52px);
+  opacity: 0.34;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+.aurora--one {
+  top: 6%;
+  left: -8%;
+  width: 68vw;
+  height: 24vh;
+  background: linear-gradient(
+    90deg,
+    rgba(28, 179, 162, 0.08) 0%,
+    rgba(58, 206, 178, 0.42) 45%,
+    rgba(116, 108, 232, 0.34) 80%,
+    transparent 100%
+  );
+  transform: rotate(-8deg);
+  animation: auroraDriftOne 18s ease-in-out infinite alternate;
+}
+
+.aurora--two {
+  top: 12%;
+  right: -12%;
+  width: 58vw;
+  height: 20vh;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(95, 134, 235, 0.34) 35%,
+    rgba(64, 207, 175, 0.3) 70%,
+    rgba(255, 209, 102, 0.08) 100%
+  );
+  transform: rotate(7deg);
+  animation: auroraDriftTwo 22s ease-in-out infinite alternate;
+}
+
+@keyframes auroraDriftOne {
+  0% {
+    transform: rotate(-8deg) translate3d(0, 0, 0) scale(1);
+    opacity: 0.26;
+  }
+  100% {
+    transform: rotate(-5deg) translate3d(4vw, 2vh, 0) scale(1.08);
+    opacity: 0.42;
+  }
+}
+
+@keyframes auroraDriftTwo {
+  0% {
+    transform: rotate(7deg) translate3d(0, 0, 0) scale(1);
+    opacity: 0.22;
+  }
+  100% {
+    transform: rotate(4deg) translate3d(-4vw, -1.5vh, 0) scale(1.06);
+    opacity: 0.36;
+  }
+}
+
+.stars-layer {
+  position: absolute;
+  inset: 0;
+  height: 68%;
+}
+
+.sky-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: starTwinkle var(--dur, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.sky-star--gold {
+  background: #ffe6a3;
+  box-shadow: 0 0 6px rgba(255, 214, 102, 0.7);
+}
+
+.sky-star--blue {
+  background: #cfe2ff;
+  box-shadow: 0 0 6px rgba(178, 213, 255, 0.65);
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: var(--min-o, 0.35);
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+/* Luminous Full Moon */
+.moon-wrap {
+  position: absolute;
+  top: clamp(46px, 9vh, 95px);
+  right: clamp(26px, 11vw, 150px);
+  width: clamp(68px, 8.5vw, 108px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.moon-halo-outer {
+  position: absolute;
+  inset: -140%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(182, 214, 255, 0.22) 0%, rgba(124, 169, 238, 0.06) 46%, transparent 72%);
+}
+
+.moon-halo-inner {
+  position: absolute;
+  inset: -42%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 248, 224, 0.48) 0%, rgba(214, 232, 255, 0.16) 55%, transparent 75%);
+  animation: moonPulse 6s ease-in-out infinite alternate;
+}
+
+.moon-disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 35%, rgba(215, 225, 242, 0.35) 0 12%, transparent 18%),
+    radial-gradient(circle at 64% 58%, rgba(202, 216, 238, 0.3) 0 16%, transparent 24%),
+    radial-gradient(circle at 52% 24%, rgba(210, 222, 242, 0.24) 0 9%, transparent 14%),
+    radial-gradient(circle at 35% 30%, #fffef7 0%, #fff6dc 52%, #e3ecfa 100%);
+  box-shadow:
+    0 0 32px rgba(255, 248, 220, 0.8),
+    0 0 75px rgba(176, 208, 255, 0.45);
+}
+
+@keyframes moonPulse {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.78;
+  }
+  100% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   2. DISTANT HILLS, PINE FOREST, COTTAGE & LANTERNS
+   ============================================================ */
+.backdrop-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transform: translate3d(calc(var(--px) * 0.5), calc(var(--py) * 0.35), 0);
+  transition: transform 0.22s ease-out;
+}
+
+.distant-hill {
+  position: absolute;
+  border-radius: 50% 50% 0 0;
+}
+
+.distant-hill--far {
+  bottom: 16vh;
+  left: -14vw;
+  width: 78vw;
+  height: 24vh;
+  background: linear-gradient(180deg, #1b3666 0%, #102448 65%, #0c1b38 100%);
+  opacity: 0.86;
+}
+
+.distant-hill--mid {
+  bottom: 14vh;
+  right: -12vw;
+  width: 76vw;
+  height: 23vh;
+  background: linear-gradient(180deg, #214075 0%, #12284e 70%, #0d1d3b 100%);
+  opacity: 0.88;
+}
+
+/* Background Snow-Dusted Pine Silhouettes */
+.bg-pines {
+  position: absolute;
+  inset: 0;
+}
+
+.bg-pine {
+  position: absolute;
+  bottom: var(--pine-bottom, 22vh);
+  left: var(--pine-left, 10%);
+  width: var(--pine-w, 56px);
+  height: var(--pine-h, 110px);
+  opacity: var(--pine-o, 0.85);
+}
+
+.bg-pine-tier {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-color: transparent transparent #0d2a29 transparent;
+}
+
+.bg-pine-tier::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-style: solid;
+  border-color: transparent transparent rgba(212, 231, 255, 0.55) transparent;
+}
+
+.bg-pine-tier--1 {
+  top: 0;
+  border-width: 0 calc(var(--pine-w) * 0.28) calc(var(--pine-h) * 0.34) calc(var(--pine-w) * 0.28);
+}
+
+.bg-pine-tier--1::after {
+  border-width: 0 calc(var(--pine-w) * 0.16) calc(var(--pine-h) * 0.15) calc(var(--pine-w) * 0.16);
+}
+
+.bg-pine-tier--2 {
+  top: 22%;
+  border-width: 0 calc(var(--pine-w) * 0.39) calc(var(--pine-h) * 0.4) calc(var(--pine-w) * 0.39);
+}
+
+.bg-pine-tier--2::after {
+  border-width: 0 calc(var(--pine-w) * 0.21) calc(var(--pine-h) * 0.16) calc(var(--pine-w) * 0.21);
+}
+
+.bg-pine-tier--3 {
+  top: 46%;
+  border-width: 0 calc(var(--pine-w) * 0.5) calc(var(--pine-h) * 0.46) calc(var(--pine-w) * 0.5);
+}
+
+.bg-pine-tier--3::after {
+  border-width: 0 calc(var(--pine-w) * 0.27) calc(var(--pine-h) * 0.17) calc(var(--pine-w) * 0.27);
+}
+
+/* Cozy Distant Cottage */
+.cottage {
+  position: absolute;
+  bottom: 24vh;
+  left: clamp(4%, 9vw, 14%);
+  font-size: clamp(7px, 0.9vw, 12px);
+  width: 11em;
+  height: 9.5em;
+  filter: drop-shadow(0 8px 18px rgba(4, 9, 22, 0.55));
+}
+
+.cottage-chimney {
+  position: absolute;
+  top: 0.4em;
+  right: 2.1em;
+  width: 1.4em;
+  height: 3.1em;
+  background: linear-gradient(90deg, #433a44, #655966, #352e36);
+  border-radius: 0.2em 0.2em 0 0;
+}
+
+.cottage-chimney::after {
+  content: '';
+  position: absolute;
+  top: -0.25em;
+  left: -0.2em;
+  right: -0.2em;
+  height: 0.55em;
+  border-radius: 0.3em;
+  background: #edf5ff;
+}
+
+.smoke-puff {
+  position: absolute;
+  left: 0.2em;
+  top: -0.5em;
+  width: 1.1em;
+  height: 1.1em;
+  border-radius: 50%;
+  background: rgba(214, 229, 250, 0.34);
+  filter: blur(2px);
+  animation: chimneySmoke 5.2s ease-out infinite;
+}
+
+.smoke-puff--2 {
+  animation-delay: 1.7s;
+}
+
+.smoke-puff--3 {
+  animation-delay: 3.4s;
+}
+
+@keyframes chimneySmoke {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate(1.2em, -5.5em) scale(2.1);
+    opacity: 0;
+  }
+}
+
+.cottage-roof {
+  position: absolute;
+  top: 1.6em;
+  left: 0;
+  width: 11em;
+  height: 3.6em;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #dceaff 68%, #9cb8e2 100%);
+  z-index: 2;
+}
+
+.cottage-body {
+  position: absolute;
+  bottom: 0.5em;
+  left: 1.1em;
+  width: 8.8em;
+  height: 4.5em;
+  background: linear-gradient(180deg, #3c261b 0%, #2b1a12 100%);
+  border-radius: 0.2em;
+  box-shadow: inset 0 0.5em 0.8em rgba(0, 0, 0, 0.4);
+}
+
+.cottage-window {
+  position: absolute;
+  top: 1.2em;
+  width: 1.8em;
+  height: 1.9em;
+  border-radius: 0.25em;
+  background: radial-gradient(circle, #fff3c4 15%, #ffba49 75%, #e57c1f 100%);
+  border: 0.2em solid #573726;
+  box-shadow:
+    0 0 1.3em rgba(255, 186, 73, 0.85),
+    0 0 2.8em rgba(255, 165, 55, 0.45);
+}
+
+.cottage-window::before,
+.cottage-window::after {
+  content: '';
+  position: absolute;
+  background: #573726;
+}
+
+.cottage-window::before {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 0.14em;
+  transform: translateX(-50%);
+}
+
+.cottage-window::after {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 0.14em;
+  transform: translateY(-50%);
+}
+
+.cottage-window--left {
+  left: 0.9em;
+}
+
+.cottage-window--right {
+  right: 0.9em;
+}
+
+.cottage-door {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.7em;
+  height: 2.7em;
+  border-radius: 0.6em 0.6em 0 0;
+  background: linear-gradient(180deg, #5d3a26, #3d2417);
+  border: 0.14em solid #25150d;
+}
+
+.cottage-snow-glow {
+  position: absolute;
+  bottom: -0.6em;
+  left: 0.5em;
+  width: 10em;
+  height: 2em;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 188, 78, 0.35), transparent 72%);
+}
+
+/* Vintage Glowing Lantern Posts */
+.lantern-post {
+  position: absolute;
+  bottom: 20.5vh;
+  font-size: clamp(7px, 0.85vw, 11px);
+  width: 3em;
+  height: 14em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lantern-post--left {
+  left: clamp(16%, 22vw, 27%);
+}
+
+.lantern-post--right {
+  right: clamp(12%, 19vw, 24%);
+}
+
+.lantern-cap {
+  width: 2.4em;
+  height: 0.95em;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  background: linear-gradient(180deg, #f3f8ff 0%, #f3f8ff 45%, #1d2536 46%, #141b29 100%);
+  z-index: 2;
+}
+
+.lantern-glass {
+  position: relative;
+  width: 1.7em;
+  height: 2.2em;
+  clip-path: polygon(10% 0%, 90% 0%, 76% 100%, 24% 100%);
+  background: radial-gradient(circle at 50% 55%, #fff9da 10%, #ffc857 65%, #e68621 100%);
+  box-shadow: 0 0 1.4em rgba(255, 200, 87, 0.9);
+  animation: lanternFlicker 4.5s ease-in-out infinite alternate;
+}
+
+.lantern-glass::after {
+  content: '';
+  position: absolute;
+  inset: -2.4em;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 205, 95, 0.42), transparent 68%);
+  pointer-events: none;
+}
+
+.lantern-pole {
+  width: 0.42em;
+  flex: 1;
+  background: linear-gradient(90deg, #161d2b, #2c364c, #111724);
+}
+
+.lantern-base {
+  width: 1.5em;
+  height: 0.9em;
+  border-radius: 0.4em 0.4em 0.15em 0.15em;
+  background: linear-gradient(90deg, #161d2b, #2c364c, #111724);
+}
+
+@keyframes lanternFlicker {
+  0% {
+    filter: brightness(0.95);
+  }
+  100% {
+    filter: brightness(1.12);
+  }
+}
+
+/* ============================================================
+   3. SNOW-COVERED GROUND HILLS
+   ============================================================ */
+.ground-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  transform: translate3d(calc(var(--px) * 0.75), calc(var(--py) * 0.45), 0);
+  transition: transform 0.22s ease-out;
+}
+
+.snow-hill {
+  position: absolute;
+  border-radius: 50% 50% 0 0;
+}
+
+.snow-hill--left {
+  bottom: -14vh;
+  left: -20vw;
+  width: 85vw;
+  height: 40vh;
+  background: linear-gradient(180deg, #eaf2ff 0%, #c6daf5 45%, #8daed9 100%);
+  box-shadow: inset 0 12px 32px rgba(255, 255, 255, 0.65);
+}
+
+.snow-hill--right {
+  bottom: -13vh;
+  right: -18vw;
+  width: 82vw;
+  height: 39vh;
+  background: linear-gradient(180deg, #e7f0ff 0%, #bfd4f2 48%, #85a6d4 100%);
+  box-shadow: inset 0 12px 32px rgba(255, 255, 255, 0.6);
+}
+
+.snow-hill--front {
+  bottom: -16vh;
+  left: -12vw;
+  width: 124vw;
+  height: 37vh;
+  background: radial-gradient(
+    ellipse at 50% 15%,
+    #ffffff 0%,
+    #ebf3ff 26%,
+    #cbdff7 58%,
+    #96b6e0 100%
+  );
+  box-shadow:
+    inset 0 14px 36px rgba(255, 255, 255, 0.85),
+    0 -8px 34px rgba(173, 206, 255, 0.16);
+}
+
+.snow-stage-glow {
+  position: absolute;
+  bottom: 8vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(640px, 86vw);
+  height: 16vh;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 214, 118, 0.34) 0%,
+    rgba(255, 194, 88, 0.14) 48%,
+    transparent 74%
+  );
+  transition: opacity 0.6s ease;
+}
+
+.wonderland-scene.lights-off .snow-stage-glow {
+  opacity: 0.12;
+}
+
+/* ============================================================
+   4. SNOWFALL & SPARKLE CANVAS + VIGNETTE
+   ============================================================ */
+.fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.cinematic-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(3, 8, 22, 0.54) 100%),
+    linear-gradient(180deg, rgba(3, 8, 22, 0.38) 0%, transparent 20%, transparent 78%, rgba(3, 8, 22, 0.6) 100%);
+}
